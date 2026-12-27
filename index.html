@@ -22,20 +22,117 @@ footer{padding:50px 6vw 80px;display:flex;justify-content:space-between;gap:20px
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr}.orbital{height:390px;grid-row:1}.hero-copy{text-align:center}.lead{margin:auto}.hero-actions{justify-content:center}.member-grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.stats{gap:8px}.stat{padding:15px}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}}
 @media(max-width:560px){nav{padding:15px 5vw}.status{display:none}.hero{padding-top:90px}.orbital{min-height:300px;height:300px}.member-grid{grid-template-columns:1fr}.member{height:210px}.stats{grid-template-columns:1fr}.section{padding:75px 5vw}.grey-scene{min-height:55vh}footer{display:block;line-height:2.2}}
+
+/* SNAPG'S 2.0 — expanded interface */
+:root{--acid:#d5ff75;--glass:rgba(255,255,255,.045)}
+html{scroll-padding-top:90px}
+body{cursor:default}
+::selection{background:#d5ff75;color:#111}
+.scroll-progress{position:fixed;z-index:80;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--acid));box-shadow:0 0 15px #b89cff}
+.cursor-glow{position:fixed;z-index:1;pointer-events:none;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#b69aff14,transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+nav{transition:background .3s,border-color .3s}
+nav.scrolled{background:rgba(8,8,13,.9);border-color:#b99dff35}
+.hero{min-height:100svh}
+.hero-console{position:relative;min-height:440px;padding:24px;border:1px solid #d6c9ff38;border-radius:8px;background:linear-gradient(145deg,#ffffff0b,#ffffff02 55%),#100f18;box-shadow:0 25px 100px #0008,inset 0 0 55px #a88cff0b;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease,border-color .3s}
+.hero-console:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,#ffffff08 50%,transparent 51%);background-size:100% 5px;pointer-events:none;opacity:.3}
+.hero-console:after{content:"";position:absolute;width:280px;height:280px;right:-110px;bottom:-130px;border:1px solid #bba2ff45;transform:rotate(45deg);box-shadow:0 0 0 22px #bba2ff08,0 0 0 44px #bba2ff05}
+.console-top,.console-bottom{display:flex;justify-content:space-between;gap:12px;color:#a6a0b6;font:9px var(--mono);letter-spacing:.13em}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid);margin-right:7px}
+.console-mark{height:245px;display:flex;align-items:center;justify-content:center;gap:12px;color:#f0eaff;position:relative}
+.console-mark strong{font:clamp(110px,17vw,205px)/1 var(--pixel);letter-spacing:-.13em;text-shadow:0 0 35px #ae8cff5c,4px 4px 0 #fff2}
+.mark-bracket{font:100px var(--mono);color:#a98cff;opacity:.7}
+.console-name{text-align:center;font:10px var(--mono);letter-spacing:.25em;color:#d9d0ec;margin-bottom:26px}
+.console-line{display:flex;justify-content:space-between;border-top:1px solid #ffffff16;padding:11px 0;font:9px var(--mono);letter-spacing:.12em;color:#898397}
+.console-line b{color:#e5dff0;font-weight:400}.console-line .online-text{color:var(--acid)}
+.console-bottom{margin-top:24px;color:#746e81}.scan-bars{color:#b89cff;letter-spacing:5px}
+.hero-ticker{display:flex;gap:18px;align-items:center;margin-top:45px;color:#797386;font:9px var(--mono);letter-spacing:.16em}
+.hero-ticker span:nth-child(2){color:var(--pink)}
+.extra-section{padding-top:75px}
+.board-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+.board-main{display:grid;gap:14px}
+.board-feature{padding:30px;border:1px solid #bba2ff45;background:linear-gradient(130deg,#a98cff20,#ffffff05 55%),#12101b;min-height:285px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.board-feature:after{content:"SNAP";position:absolute;right:-10px;bottom:-45px;font:130px var(--pixel);color:#ffffff07;pointer-events:none}
+.board-feature-top,.board-feature-foot{display:flex;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.pin-label{font:9px var(--mono);letter-spacing:.12em;color:var(--acid)}
+.board-feature h3{font:clamp(35px,5vw,62px)/.95 var(--pixel);margin:24px 0 12px;letter-spacing:-.06em;position:relative;z-index:1}
+.board-feature p{max-width:460px;color:#bcb5c9;font-size:13px;line-height:1.7;position:relative;z-index:1}
+.board-feature-foot{font:9px var(--mono);letter-spacing:.1em;color:#9e96b0}
+.post-panel{padding:25px;border:1px solid var(--line);background:#ffffff06}
+.post-panel h3,.activity-card h3{font:22px var(--pixel);margin:14px 0}
+.field-label{display:block;font:9px var(--mono);letter-spacing:.12em;color:#938ba4;margin:18px 0 8px}
+.field{display:block;width:100%;border:1px solid #ffffff20;background:#09090f;color:#f4f1fb;padding:12px 13px;border-radius:5px;font:12px var(--body);outline:none;resize:vertical}
+.field:focus{border-color:#bca5ff;box-shadow:0 0 0 3px #bca5ff13}
+.full-btn{width:100%;margin-top:17px;border-radius:5px}
+.tiny-note{font-size:10px;line-height:1.5;color:#777184}
+.announcement-list{display:grid;gap:10px}
+.announcement{padding:19px;border:1px solid #ffffff18;background:#ffffff05;display:grid;grid-template-columns:95px 1fr;gap:18px;animation:announceIn .45s ease both}
+@keyframes announceIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.announcement-type{font:9px var(--mono);letter-spacing:.1em;color:var(--pink);text-transform:uppercase}
+.announcement h4{font-size:16px;margin:0 0 7px}.announcement p{font-size:12px;line-height:1.65;color:#aaa4b8;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.announcement time{font:9px var(--mono);color:#706a7d}
+.announcement .delete-post{float:right;border:0;background:none;color:#746d80;cursor:pointer;font:10px var(--mono)}
+.meta-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:25px 0}
+.tier-tabs{display:flex;gap:6px;flex-wrap:wrap}.tier-tab{border:1px solid #ffffff20;background:#ffffff05;color:#a9a2b7;padding:10px 15px;font:10px var(--mono);cursor:pointer;transition:.2s}
+.tier-tab.active,.tier-tab:hover{background:#e8ddff;color:#15121d;border-color:#e8ddff}
+.tier-board{display:grid;gap:10px}
+.tier-row{display:grid;grid-template-columns:80px 1fr;min-height:104px;border:1px solid #ffffff17;background:#ffffff04;transition:.25s}
+.tier-row:hover{border-color:#bca5ff66;transform:translateX(4px)}
+.tier-rank{display:grid;place-items:center;font:38px var(--pixel);color:#100e16;background:#d5ff75}
+.tier-row[data-tier="A"] .tier-rank{background:#a98cff}.tier-row[data-tier="B"] .tier-rank{background:#8bdcff}.tier-row[data-tier="C"] .tier-rank{background:#f5a8e7}
+.tier-brawlers{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:16px}
+.brawler-chip{border:1px solid #ffffff20;background:#ffffff08;color:#eee9f8;padding:10px 13px;font:11px var(--body);cursor:pointer;transition:.2s;border-radius:3px}
+.brawler-chip:hover{background:#ffffff18;transform:translateY(-3px);border-color:#d5ff75}
+.brawler-chip small{display:block;color:#8d869b;font:8px var(--mono);margin-top:4px}
+.meta-foot{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:18px;color:#8d869b;font:10px var(--mono)}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.activity-card{min-height:310px;padding:24px;border:1px solid #ffffff1b;background:linear-gradient(145deg,#ffffff0a,#ffffff02);position:relative;overflow:hidden}
+.activity-head{display:flex;justify-content:space-between;align-items:center}.activity-icon{font-size:25px;color:#b99cff}
+.activity-card p{color:#9690a4;font-size:12px;line-height:1.65}
+.mission-list{display:grid;gap:13px;margin:22px 0}
+.mission-list label{display:flex;align-items:center;gap:10px;font-size:11px;color:#c5bfd0;cursor:pointer}
+.mission-list input{accent-color:#b99cff;width:15px;height:15px}
+.progress-track{height:4px;background:#ffffff17;margin-top:25px}.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8bdcff,#b99cff,#f5a8e7);transition:width .4s}
+.progress-caption,.score-bottom{display:flex;justify-content:space-between;margin-top:10px;font:9px var(--mono);color:#827b91}
+.progress-caption b{color:#eee}
+.poll-options{display:grid;gap:8px;margin:20px 0}
+.poll-options button{padding:12px;text-align:left;background:#ffffff06;border:1px solid #ffffff18;color:#ddd7e8;cursor:pointer;font:11px var(--body);transition:.2s}
+.poll-options button:hover,.poll-options button.voted{border-color:#b99cff;background:#b99cff17}
+.poll-result{font:9px var(--mono);color:#928ba1}
+.big-score{font:clamp(37px,5vw,55px) var(--pixel);margin:28px 0 10px;color:#d9cbff;letter-spacing:-.06em}
+.score-bottom{position:absolute;bottom:22px;left:24px;right:24px}
+.grey-scene{min-height:78vh;border-radius:4px;transform:translateY(90px) scale(.96);clip-path:inset(0 0 0 0);will-change:transform,opacity;transition:box-shadow .4s}
+.grey-scene.is-active{box-shadow:0 35px 100px #c5c0d533}
+.grey-content h2{color:#17151e;text-shadow:2px 2px 0 #fff8,8px 8px 0 #77748230}
+.grey-content p{color:#383541}
+.member,.activity-card,.post-panel,.board-feature{transform-style:preserve-3d}
+.btn:active,.tier-tab:active{transform:scale(.97)}
+@media(max-width:900px){.board-layout{grid-template-columns:1fr}.activity-grid{grid-template-columns:1fr 1fr}.hero-console{min-height:400px}}
+@media(max-width:600px){.hero-console{min-height:350px;padding:18px}.console-mark{height:180px}.console-mark strong{font-size:125px}.mark-bracket{font-size:65px}.hero-ticker{font-size:8px;gap:9px;flex-wrap:wrap}.activity-grid{grid-template-columns:1fr}.announcement{grid-template-columns:1fr;gap:8px}.meta-foot{align-items:flex-start;flex-direction:column}.navlinks{gap:10px}.navlinks a{font-size:8px}.navlinks a:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
-<div class="noise"></div>
-<nav><a class="brand" href="#">SNAP<span>G'S</span></a><div class="navlinks"><a href="#club">club archive</a><a href="#members">members</a><a href="#signal">signal</a></div><div class="status">● LIVE DATA LINK</div></nav>
+<div class="noise"></div><div class="scroll-progress" id="scrollProgress"></div><div class="cursor-glow" id="cursorGlow"></div>
+<nav><a class="brand" href="#">SNAP<span>G'S</span></a><div class="navlinks"><a href="#board">board</a><a href="#members">members</a><a href="#meta">meta</a><a href="#activity">activity</a></div><div class="status">● LIVE DATA LINK</div></nav>
 <header class="hero">
  <div class="hero-inner">
   <div class="hero-copy">
    <div class="eyebrow">BRAWL STARS CLUB / EST. SNAPG'S</div>
    <h1>SNAP<em>G'S</em></h1>
    <p class="lead">Не просто список игроков. Это цифровой архив нашего клуба — участники, трофеи и маленькие сигналы из нашей вселенной.</p>
-   <div class="hero-actions"><a class="btn primary" href="#members">Открыть архив ↘</a><button class="btn" id="aboutBtn">Что такое SNAPG'S ?</button></div>
+   <div class="hero-actions"><a class="btn primary" href="#board">Войти в клуб ↘</a><a class="btn" href="#meta">Изучить мету</a><button class="btn" id="aboutBtn">О проекте</button></div>
+   <div class="hero-ticker"><span>NO RANDOMS. JUST SNAPG'S.</span><span>✳</span><span>PLAY / CONNECT / DOMINATE</span></div>
   </div>
-  <div class="orbital" id="orbital"><div class="orb" id="orb"></div><i class="sat s1"></i><i class="sat s2"></i><i class="sat s3"></i><div class="orbit-label">INTERACTIVE CLUB OBJECT — 001</div></div>
+  <div class="hero-console" id="heroConsole">
+   <div class="console-top"><span><i class="live-dot"></i> CLUB SYSTEM / ONLINE</span><span>SNAPG'S—001</span></div>
+   <div class="console-mark"><span class="mark-bracket">[</span><strong>SG</strong><span class="mark-bracket">]</span></div>
+   <div class="console-name">THE CLUB IS THE SIGNAL.</div>
+   <div class="console-line"><span>ROSTER</span><b id="heroRoster">21 PLAYERS</b></div>
+   <div class="console-line"><span>CLUB TAG</span><b>#RUGLU82Q</b></div>
+   <div class="console-line"><span>STATUS</span><b class="online-text">CONNECTED ↗</b></div>
+   <div class="console-bottom"><span>MOVE YOUR CURSOR</span><span class="scan-bars">▰ ▰ ▰ ▱ ▱</span></div>
+  </div>
  </div>
 </header>
 <main>
@@ -56,6 +153,36 @@ footer{padding:50px 6vw 80px;display:flex;justify-content:space-between;gap:20px
  </div>
  <div class="micro" id="updated" style="margin:0 0 16px">CONNECTING TO CLUB SIGNAL…</div>
  <div class="member-grid" id="memberGrid"><div class="loading">ЗАГРУЖАЕМ УЧАСТНИКОВ SNAPG'S…</div></div>
+</section>
+<section class="section extra-section" id="board">
+ <div class="section-head reveal"><div><div class="eyebrow">03 / CLUB BULLETIN</div><h2>Signal board</h2></div><p class="section-intro">Новости, объявления и поиск тиммейтов. Здесь можно оставить сообщение для остальных участников — оно сохранится в этом браузере.</p></div>
+ <div class="board-layout">
+  <div class="board-main">
+   <div class="board-feature reveal"><div class="board-feature-top"><span class="pin-label">✳ PINNED / CLUB NOTICE</span><span class="micro">01—SNAPG'S</span></div><h3>WELCOME TO<br>THE SIGNAL.</h3><p>Это наша общая точка сбора. Следи за объявлениями, ищи напарников и предлагай активности для клуба.</p><div class="board-feature-foot"><span>CLUB TAG · #RUGLU82Q</span><span>STAY ACTIVE ↗</span></div></div>
+   <div class="announcement-list reveal" id="announcementList"></div>
+  </div>
+  <aside class="post-panel reveal">
+   <div class="eyebrow">CREATE A POST / 02</div><h3>Оставить объявление</h3>
+   <label class="field-label" for="postType">ТИП СООБЩЕНИЯ</label><select class="field" id="postType"><option>Поиск команды</option><option>Объявление</option><option>Ищу напарника</option><option>Клубная идея</option></select>
+   <label class="field-label" for="postTitle">ЗАГОЛОВОК</label><input class="field" id="postTitle" maxlength="54" placeholder="Например: Ищу тиммейта в ранкед">
+   <label class="field-label" for="postBody">СООБЩЕНИЕ</label><textarea class="field" id="postBody" maxlength="240" rows="4" placeholder="Напиши детали..."></textarea>
+   <button class="btn primary full-btn" id="publishPost">Опубликовать ↗</button><p class="tiny-note">Локальная доска: публикации видны на этом устройстве и в этом браузере.</p>
+  </aside>
+ </div>
+</section>
+<section class="section extra-section" id="meta">
+ <div class="section-head reveal"><div><div class="eyebrow">04 / BRAWLER LAB</div><h2>Meta tier list</h2></div><p class="section-intro">Клубный черновик тир-листа. Оценки можно менять прямо на карточках — это не официальный рейтинг и не автоматический анализ баланса.</p></div>
+ <div class="meta-toolbar reveal"><div class="tier-tabs" id="tierTabs"><button class="tier-tab active" data-tier="all">ALL</button><button class="tier-tab" data-tier="S">S TIER</button><button class="tier-tab" data-tier="A">A TIER</button><button class="tier-tab" data-tier="B">B TIER</button><button class="tier-tab" data-tier="C">C TIER</button></div><span class="micro">COMMUNITY META / EDITABLE</span></div>
+ <div class="tier-board" id="tierBoard"></div>
+ <div class="meta-foot reveal"><span>✳ Мета зависит от режима, карты и патча.</span><button class="btn" id="resetMeta">Сбросить оценки</button></div>
+</section>
+<section class="section extra-section" id="activity">
+ <div class="section-head reveal"><div><div class="eyebrow">05 / CLUB OPERATIONS</div><h2>Club activity</h2></div><p class="section-intro">Маленькие поводы быть активнее: клубные цели, быстрый опрос и общий прогресс.</p></div>
+ <div class="activity-grid">
+  <div class="activity-card reveal"><div class="activity-head"><span class="eyebrow">WEEKLY OBJECTIVE / 01</span><span class="activity-icon">◈</span></div><h3>Операция: активность</h3><p>Отметь выполненные пункты. Прогресс хранится локально.</p><div class="mission-list" id="missionList"><label><input type="checkbox"> Сыграть 3 матча с соклубником</label><label><input type="checkbox"> Помочь участнику с заданием</label><label><input type="checkbox"> Зайти и проверить объявления</label></div><div class="progress-track"><span id="missionProgress"></span></div><div class="progress-caption"><b id="missionCount">0 / 3</b><span>MISSION PROGRESS</span></div></div>
+  <div class="activity-card poll-card reveal"><div class="activity-head"><span class="eyebrow">CLUB PULSE / 02</span><span class="activity-icon">⌁</span></div><h3>Что запускаем следующим?</h3><p>Выбери идею для следующей клубной активности.</p><div class="poll-options" id="pollOptions"><button data-vote="Турнир 3×3">Турнир 3×3</button><button data-vote="Вечер ранкеда">Вечер ранкеда</button><button data-vote="День дуо">День дуо</button></div><div class="poll-result" id="pollResult">Голосование открыто · 0 голосов</div></div>
+  <div class="activity-card score-card reveal"><div class="activity-head"><span class="eyebrow">CLUB RECORD / 03</span><span class="activity-icon">✳</span></div><h3>Collective power</h3><div class="big-score" id="activityTrophies">—</div><p>Сумма трофеев всего состава по последней синхронизации.</p><div class="score-bottom"><span>LIVE ROSTER DATA</span><span id="activityPlayers">— PLAYERS</span></div></div>
+ </div>
 </section>
 <section class="section" id="signal">
  <div class="grey-scene" id="greyScene"><div class="grey-content"><div class="micro">END OF TRANSMISSION / SNAPG'S</div><h2>STAY<br>IN ORBIT.</h2><p>THE SIGNAL NEVER ENDS — #RUGLU82Q</p></div></div>
@@ -128,6 +255,80 @@ orbital.addEventListener("pointerleave",()=>{orb.style.transform=""});
 const grey=$("#greyScene");
 function scrollScene(){const r=grey.getBoundingClientRect(),vh=innerHeight;const progress=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.35)));grey.style.transform=`translateY(${100-progress*100}px)`;grey.style.opacity=String(Math.min(1,progress*1.7));}
 addEventListener("scroll",scrollScene,{passive:true});scrollScene();
+
+// SNAPG'S interactive modules
+const defaultPosts = [
+ {type:"CLUB NOTICE",title:"Добро пожаловать на доску SNAPG'S",body:"Публикуй поиск команды, идеи и объявления. Будь на связи с клубом.",date:"PINNED"},
+ {type:"TEAM UP",title:"Ищешь напарника?",body:"Оставь объявление с режимом и временем — возможно, соклубник тоже ищет команду.",date:"CLUB BOARD"}
+];
+const POSTS_KEY="snapgs_board_posts_v1";
+function getPosts(){try{return JSON.parse(localStorage.getItem(POSTS_KEY))||[]}catch{return []}}
+function drawPosts(){
+ const custom=getPosts(),all=[...custom.map((p,index)=>({...p,_index:index})).reverse(),...defaultPosts];
+ $("#announcementList").innerHTML=all.map(p=>`<article class="announcement"><div><div class="announcement-type">${escapeHtml(p.type)}</div><time>${escapeHtml(p.date||"JUST NOW")}</time></div><div><h4>${escapeHtml(p.title)}</h4><p>${escapeHtml(p.body)}</p>${p._index!==undefined?`<button class="delete-post" data-delete="${p._index}">УДАЛИТЬ ×</button>`:""}</div></article>`).join("");
+ $("#announcementList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{const a=getPosts();a.splice(Number(b.dataset.delete),1);localStorage.setItem(POSTS_KEY,JSON.stringify(a));drawPosts()});
+}
+$("#publishPost").addEventListener("click",()=>{
+ const title=$("#postTitle").value.trim(),body=$("#postBody").value.trim();
+ if(!title||!body){openModal("НЕ ХВАТАЕТ ДАННЫХ","Добавь заголовок и текст объявления, чтобы опубликовать его.","BOARD / VALIDATION");return}
+ const a=getPosts();a.push({type:$("#postType").value.toUpperCase(),title,body,date:new Date().toLocaleString("ru-RU")});
+ localStorage.setItem(POSTS_KEY,JSON.stringify(a));$("#postTitle").value="";$("#postBody").value="";drawPosts();
+ openModal("ОБЪЯВЛЕНИЕ ДОБАВЛЕНО","Сообщение появилось на доске в этом браузере.","BOARD / PUBLISHED");
+});
+drawPosts();
+
+const tierSeed=[
+ {tier:"S",names:[["Лили","контроль / давление"],["Кенджи","мобильность / дуэли"],["Мо","урон / темп"],["Мелоди","мобильность / голы"]]},
+ {tier:"A",names:[["Анджело","дальность / контроль"],["Корделиус","изоляция целей"],["Макс","поддержка / скорость"],["Белль","дальний бой"]]},
+ {tier:"B",names:[["Джесси","контроль зоны"],["Пэм","поддержка"],["Биби","агрессия"],["Гас","саппорт"]]},
+ {tier:"C",names:[["Шелли","ближний бой"],["Булл","танк"],["Нита","контроль"]]}
+];
+let metaData=JSON.parse(localStorage.getItem("snapgs_meta_v1")||"null")||tierSeed;
+let activeTier="all";
+function drawMeta(){
+ const board=$("#tierBoard");
+ board.innerHTML=metaData.filter(x=>activeTier==="all"||x.tier===activeTier).map(row=>`<div class="tier-row" data-tier="${row.tier}"><div class="tier-rank">${row.tier}</div><div class="tier-brawlers">${row.names.map((n,i)=>`<button class="brawler-chip" data-row="${metaData.indexOf(row)}" data-index="${i}">${escapeHtml(n[0])}<small>${escapeHtml(n[1])}</small></button>`).join("")}</div></div>`).join("");
+ board.querySelectorAll(".brawler-chip").forEach(btn=>btn.onclick=()=>{
+  const ri=Number(btn.dataset.row),bi=Number(btn.dataset.index),item=metaData[ri].names[bi];
+  openModal(item[0].toUpperCase(),`${item[1]}. Это клубная оценка для обсуждения: сила бойца зависит от карты, режима, пиков и текущего патча. Чтобы переместить бойца в другой тир, нажми на его ранг ниже.`, "META / BRAWLER FILE");
+  const modal=$("#modalWrap"),old=modal.querySelector(".tier-change");if(old)old.remove();
+  const controls=document.createElement("div");controls.className="tier-change";controls.style.cssText="display:flex;gap:7px;margin:16px 0;flex-wrap:wrap";
+  ["S","A","B","C"].forEach(t=>{const b=document.createElement("button");b.className="btn";b.textContent=t+" TIER";b.onclick=()=>{metaData[ri].names.splice(bi,1);let target=metaData.find(x=>x.tier===t);if(!target){target={tier:t,names:[]};metaData.push(target)}target.names.push(item);metaData.sort((a,b)=>"SABC".indexOf(a.tier)-"SABC".indexOf(b.tier));localStorage.setItem("snapgs_meta_v1",JSON.stringify(metaData));drawMeta();controls.remove();closeModal()};controls.appendChild(b)});
+  $("#modalOk").before(controls);
+ });
+}
+drawMeta();
+$("#tierTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#tierTabs .active").classList.remove("active");b.classList.add("active");activeTier=b.dataset.tier;drawMeta()});
+$("#resetMeta").onclick=()=>{metaData=JSON.parse(JSON.stringify(tierSeed));localStorage.removeItem("snapgs_meta_v1");drawMeta();openModal("META RESET","Тир-лист возвращён к стартовым клубным оценкам.","META / RESET")};
+
+const missions=[...document.querySelectorAll("#missionList input")];
+function updateMissions(){const n=missions.filter(x=>x.checked).length;$("#missionProgress").style.width=(n/3*100)+"%";$("#missionCount").textContent=n+" / 3"}
+missions.forEach((m,i)=>{m.checked=localStorage.getItem("snapgs_mission_"+i)==="1";m.addEventListener("change",()=>{localStorage.setItem("snapgs_mission_"+i,m.checked?"1":"0");updateMissions()})});updateMissions();
+const pollKey="snapgs_poll_vote";
+$("#pollOptions").querySelectorAll("button").forEach(b=>b.onclick=()=>{localStorage.setItem(pollKey,b.dataset.vote);$("#pollOptions").querySelectorAll("button").forEach(x=>x.classList.toggle("voted",x===b));$("#pollResult").textContent="Твой выбор: "+b.dataset.vote+" · голос сохранён локально"});
+const savedVote=localStorage.getItem(pollKey);if(savedVote){const b=[...$("#pollOptions").children].find(x=>x.dataset.vote===savedVote);if(b){b.classList.add("voted");$("#pollResult").textContent="Твой выбор: "+savedVote+" · голос сохранён локально"}}
+
+const glow=$("#cursorGlow"),progress=$("#scrollProgress");
+let pointerX=innerWidth/2,pointerY=innerHeight/2;
+addEventListener("pointermove",e=>{pointerX=e.clientX;pointerY=e.clientY;glow.style.left=pointerX+"px";glow.style.top=pointerY+"px"},{passive:true});
+function updateScrollUI(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.width=(max>0?scrollY/max*100:0)+"%";
+ document.querySelector("nav").classList.toggle("scrolled",scrollY>30);
+ const rect=$("#greyScene").getBoundingClientRect(),vh=innerHeight;
+ const p=Math.min(1,Math.max(0,(vh-rect.top)/(vh+rect.height*.2)));
+ $("#greyScene").style.transform=`translateY(${90-p*90}px) scale(${.96+p*.04})`;
+ $("#greyScene").style.opacity=String(Math.min(1,p*1.6));
+ $("#greyScene").classList.toggle("is-active",p>.75);
+}
+addEventListener("scroll",updateScrollUI,{passive:true});addEventListener("resize",updateScrollUI);updateScrollUI();
+const consolePanel=$("#heroConsole");
+consolePanel.addEventListener("pointermove",e=>{if(innerWidth<850)return;const r=consolePanel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;consolePanel.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;consolePanel.style.borderColor="#c5aaff88"});
+consolePanel.addEventListener("pointerleave",()=>{consolePanel.style.transform="";consolePanel.style.borderColor=""});
+document.querySelectorAll(".activity-card,.board-feature").forEach(card=>{card.addEventListener("pointermove",e=>{if(innerWidth<850)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateY(${x*3}deg) rotateX(${-y*3}deg) translateY(-2px)`});card.addEventListener("pointerleave",()=>card.style.transform="")});
+const originalLoad=loadMembers;
+loadMembers=async function(){await originalLoad();if(players.length){$("#heroRoster").textContent=players.length+" PLAYERS";$("#activityTrophies").textContent=number(players.reduce((s,p)=>s+(p.trophies||0),0));$("#activityPlayers").textContent=players.length+" PLAYERS"}};
 loadMembers();
+
 </script>
 </body></html>
